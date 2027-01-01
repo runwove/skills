@@ -1,0 +1,28 @@
+# 本地 CLI 操作与回执
+
+先用可信的 `runwove --help` 或 `node /绝对路径/packages/cli/bin/runwove.mjs --help` 核对可用命令。下文省略可执行文件。路径和正文按独立参数传递，不拼接可执行的 shell 文本。对项目操作显式传 `--project <项目目录> --json`，避免在 CLI 源码目录误建项目。
+
+## 找回或开始
+
+- 继续现有项目先调用 `status --verify`，核对 `projectId`、`runId`、包版本和待办。暂停时调用 `resume`。已完成或已取消的任务保留历史，开始新一轮前确认用户意图。
+- 新项目用 `list --json` 查找本地包，已安装的版本用 `local:名称@版本`。也可在授权范围内用 `validate <目录>`、`install <目录或 ZIP>`。不要运行包内脚本。
+- 用 `doctor <来源> --input topic=主题 --json` 预检样例。退出码 2 表示有当前阻塞项，1 表示操作失败。后续阶段的缺项可以延后。只传清单声明的普通字段，禁止传递密钥。
+- 用 `project create <项目目录>` 建立新项目，再用 `run <来源> --input topic=主题` 创建运行。仅当用户要求关闭示例配音时追加 `--config voiceMode=none`。不重复执行 `run` 恢复项目。
+
+## 推进一轮
+
+对每次运行变更都附带 `--revision <revision> --request <requestId>`，值来自最近一次返回的同一项目和运行。回执里的 `receipt.requestId` 属于上一次操作。调用失败后核对状态，已有新修订时先对比差异。相同请求只重交相同结果，不能换一个请求 ID 强行重放旧审批。
+
+| 观察到的状态 | 下一步 |
+| --- | --- |
+| `waiting_host` | 读取 `task.instructions`，按需用 `skill <别名>` 取技能。按 `expectedArtifacts` 生成文件，调用 `submit <产物ID> <项目内相对路径>`，用可重复的 `--from <上游ID>` 指明已确认的依赖 |
+| `waiting_user` 且有 `pending` | 展示文件或预览，等用户针对该修订明确审阅。通过后调用 `approve`，返工调用 `reject <反馈>`。未获确认不自动批准 |
+| `modified` 非空 | 文件与原登记不一致，核实用户意图。待审版本先退回，再重新登记。旧审批不能沿用 |
+| `findings` 有 `blocking` | 只追问当前缺项，普通值用 `configure --input 名称=值` 或 `configure --config 名称=值` 补充。能力缺失时告知限制 |
+| 当前阶段任务已完成 | 根据工作流和用户意图调用 `stage <阶段ID>`。全部必需产物确认后用 `finish`。如果仅要求写稿，到相应阶段就停下 |
+
+明显的返工只处理受影响的修订，识别 `artifacts` 中的 `stale`。用户要求暂停或取消时分别使用 `pause`、`cancel`。结束时报告文件位置、待办和未执行的外部操作。
+
+## 用户偏好
+
+按需用 `memory list` 读取项目经验。获得跨范围读取授权后才用 `memory resolve`，可显式指定 `--group 名称`。明确的长期偏好用 `memory set 名称 内容 --scope 范围`，范围为 `project`、`group`、`workflow` 或 `user`。项目组操作须带 `--group`。这些命令单独管理记忆，不使用运行的修订号或请求 ID。
