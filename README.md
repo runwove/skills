@@ -10,7 +10,7 @@
 
 ## 首次接入
 
-本机预览包已经带有固定版本的 Skill。解压到准备长期保留的目录后，在该目录运行以下命令。
+CLI 包自带一份经校验的入口 Skill，来源是本仓库的固定提交。使用本机预览版时，解压到准备长期保留的目录后，在该目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -27,7 +27,7 @@ pnpm run setup:skill
 
 ## 其他安装方式
 
-- 从 [Runwove 主仓库](https://github.com/runwove/runwove) 构建时，先执行 `pnpm install --frozen-lockfile` 和 `pnpm build`。使用 `pnpm dev setup` 下载并校验主仓库指定版本的三份 Markdown，或用 `pnpm dev setup --source ../skills/skills/runwove` 指定匹配的本地目录。CLI 与本仓库可以独立更新。
+- 从 [Runwove 主仓库](https://github.com/runwove/runwove) 构建时，先执行 `pnpm install --frozen-lockfile` 和 `pnpm build`。使用 `pnpm dev setup` 离线校验并安装 CLI 包内的三份 Markdown，或用 `pnpm dev setup --source ../skills/skills/runwove` 指定匹配的本地目录。CLI 与本仓库可以独立更新。主仓库用 `pnpm skill:sync <完整提交SHA> [技能仓库路径]` 同步审核过的版本。安装时不访问 GitHub。
 - 手动安装时将整个 `skills/runwove/` 目录交给工作台，保留 `references/`。手动安装不生成启动脚本，需要提供可信 CLI 的位置或复用已配置的 MCP。预览包中的 CLI 位于 `node_modules/runwove/bin/runwove.mjs`，源码构建后位于 `packages/cli/bin/runwove.mjs`。
 - 其他工作流可指定本地目录或 ZIP。云端订阅仍在规划中。详见[预览版说明](https://github.com/runwove/runwove/blob/main/scripts/preview.md)。
 
