@@ -8,9 +8,11 @@
 
 目标交互示例：`$runwove 继续制作 Flash Share 视频，先给我听第一段配音。`
 
-当前入口可以配合 [Runwove Local](https://github.com/runwove/runwove) 的本地 CLI 运行 Host 工作流。将整个 `skills/runwove/` 目录交给工作台，保留 `references/`。在主仓库执行 `pnpm install --frozen-lockfile` 和 `pnpm build` 后，可向工作台提供 `packages/cli/bin/runwove.mjs` 的绝对路径，由 Node.js 启动。
+当前入口可以配合 [Runwove Local](https://github.com/runwove/runwove) 的 MCP 服务或 CLI 运行 Host 工作流。将整个 `skills/runwove/` 目录交给工作台，保留 `references/`。在主仓库执行 `pnpm install --frozen-lockfile` 和 `pnpm build` 后，可向工作台提供 `packages/cli/bin/runwove.mjs` 的绝对路径，由 Node.js 启动。
 
-试用时可指定主仓库的 `examples/video-production` 目录和一个新项目目录，要求“先写稿，关闭配音”。工作台生成文稿并展示，等你确认后才进入后续阶段。未配置付费服务时，工作台不能据此合成个人音色。云端订阅与 MCP 接入仍在规划中。
+试用时可指定主仓库的 `examples/video-production` 目录和一个新项目目录，要求“先写稿，关闭配音”。工作台生成文稿并展示，等你确认后才进入后续阶段。未配置付费服务时，工作台不能据此合成个人音色。云端订阅仍在规划中。
+
+支持 MCP 的工作台可按 [本地接入指南](https://github.com/runwove/runwove/blob/main/packages/mcp/README.md) 配置 stdio 命令。用与本地 Web 相同的数据目录连接，默认可找回 Web 新建的项目。需要指定其他位置的已有项目时，启动服务时传入 `--project` 和绝对路径。
 
 写稿、分镜等领域技能由工作流作者随包分发，后续也可引用独立发布的版本。入口技能按当前阶段读取 Runwove Local 已解析并获准使用的技能，无需把每个领域技能全局安装到工作台。
 
