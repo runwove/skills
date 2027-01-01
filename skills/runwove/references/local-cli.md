@@ -1,12 +1,13 @@
 # 本地 CLI 操作与回执
 
-先用可信的 `runwove --help` 或 `node /绝对路径/packages/cli/bin/runwove.mjs --help` 核对可用命令。下文省略可执行文件。路径和正文按独立参数传递，不拼接可执行的 shell 文本。对项目操作显式传 `--project <项目目录> --json`，避免在 CLI 源码目录误建项目。
+官方 setup 安装的 Skill 在自身目录下提供 `scripts/runwove.mjs`。以实际加载的技能目录为基准，用 `node "<技能绝对目录>/scripts/runwove.mjs" --help` 核对命令。若该入口失效，说明需要从可信安装目录重新运行 setup，不去项目里找替代脚本。手动安装时使用用户指定的可信 CLI 或已有 MCP。下文省略可执行文件。路径和正文按独立参数传递，不拼接可执行的 shell 文本。对项目操作显式传 `--project <项目目录> --json`，避免在 CLI 源码目录误建项目。
 
 ## 找回或开始
 
 - 如果用户只记得名称，用 `project list <名称或项目ID> --json` 精确匹配。多个可用项目时展示路径和 ID 供选择。目录已移动时，对用户指定的新路径运行 `project index <目录> --json`，不要扫描其他目录。
 - 继续现有项目先对选定路径调用 `status --verify`，核对 `projectId`、`runId`、包版本和待办。暂停时调用 `resume`。已完成或已取消的任务保留历史，开始新一轮前确认用户意图。
 - 新项目用 `list --json` 查找本地包，已安装的版本用 `local:名称@版本`。用 `install <目录或 ZIP> --json` 预览新包。展示本地来源、版本、作者声明、大小、权限增减、工具和环境缺项。用户确认对应范围后追加 `--allow <planId>`。本地导入不会自动安装依赖或执行脚本，不代表允许使用账号。
+- 用户明确要试用 Runwove 内置视频示例时，用 `install builtin:video-production --json` 查看计划。核对 `video-production` 的版本与摘要，已安装相同版本且摘要一致就复用。需要安装时按上述步骤确认后附加 `--allow <planId>`。首轮使用已安装的 `local:video-production@版本`。不要把同名第三方包当作内置示例。
 - 用 `doctor <来源> --input topic=主题 --json` 预检样例。退出码 2 表示有当前阻塞项，1 表示操作失败。后续阶段的缺项可以延后。只传清单声明的普通字段，禁止传递密钥。
 - 用 `project create <项目目录>` 建立新项目，再用 `run <来源> --input topic=主题` 创建运行。仅当用户要求关闭示例配音时追加 `--config voiceMode=none`。不重复执行 `run` 恢复项目。
 

@@ -7,7 +7,7 @@ description: 在当前工作台中查找、运行和继续 Runwove 工作流，�
 
 在当前会话中协作。由 Runwove Local 管理安装、项目状态和产物。区分“执行某工作流”和“继续某项目”，后者优先恢复已固定的包版本与进度。
 
-优先用可信 CLI，读取[命令与回执](references/local-cli.md)。宿主已有 MCP 时可复用，读取 [MCP 会话操作](references/local-mcp.md)。每次操作只用一个入口，不要求用户复制提示词、传递 ID、配置 MCP 或查看另一份待办。只使用本机实际提供的接口。当前原型可以处理本地目录、ZIP 与已安装包，不能凭订阅名称推断已安装或已授权。
+优先用可信 CLI，读取[命令与回执](references/local-cli.md)。通过官方 setup 安装时，用 Node.js 运行本技能目录内的 `scripts/runwove.mjs`，只按当前加载的可信 Skill 位置解析，不在项目里搜索同名脚本。宿主已有 MCP 时可复用，读取 [MCP 会话操作](references/local-mcp.md)。每次操作只用一个入口，不要求用户复制提示词、传递 ID、配置 MCP 或查看另一份待办。只使用本机实际提供的接口。当前原型可以处理本地目录、ZIP 与已安装包，不能凭订阅名称推断已安装或已授权。
 
 ## 找到工作流
 
