@@ -14,6 +14,12 @@
 - 若用户已指定本机安装源、返回 `canImport` 且存在 `workflow_install`，可无参数调用 `workflow_prepare` 预览。展示来源、版本、文件、权限变化和环境影响。用户确认后才用原 `planId` 调用 `workflow_install`。计划变化须重新核对。没有入口时引导用户在本机 Web 导入。
 - 用 `workflow_run` 提交 `ref`、`digest` 和普通参数。新项目只传 `title`，已有项目新运行只传 `projectId`。仅当 `allowCreate` 为真时新建项目。仅当用户选择无配音时设置示例的 `config.voiceMode` 为 `none`。
 
+## 本机依赖
+
+遇到 `dependencies.packages` 缺项时，后续阶段的需求可延后。按项目锁定的版本用 `environment_plan({ ref })` 预览。已就绪时直接复用。核对包摘要，展示锁定的依赖列表、pnpm 路径、网络来源和本机写入目录。用户明确确认本次联网准备后，调用 `environment_prepare({ ref, planId })`。计划变化重新确认，操作完刷新项目状态。缺少入口时可让用户在本机项目中选择「查看依赖计划」。
+
+禁止自行在用户项目或工作流目录运行安装命令。准备环境不授予执行包内代码的权限。没有受控执行条件时，只暂停依赖该代码的阶段。
+
 ## 处理任务和审阅
 
 修改已有运行时同时传入同一份最新状态的 `projectId`、`runId`、`revision`、`requestId`。不要复制整份响应或使用上次回执内的请求 ID。审批对象另有独立的产物修订号。
