@@ -24,6 +24,14 @@
 - 保持进程，`ready` 只表示等待。接到 `connected` 后按 `connectionId` 重新核对本机连接，回到原会话。此时仅验证本机可读，未验证账号、余额或音色。项目授权与付费确认仍由用户在本机独立完成。
 - `cancelled`、`expired` 或浏览器不可用时不要自动重试。回执丢失时先重查连接。用户也可主动在「服务连接」添加，不影响不依赖配音的工作。
 
+## 项目授权和试音
+
+1. 每次先用 `status --verify` 核对同一项目、运行和最新修订。先处理暂停、待审、文件变化和未核对的服务记录。从 `speech` 获取能力别名和当前阶段的 `outputs`，从 `candidates`、`toolPins` 和 `bindings` 核对候选连接、已选实现与有效授权。已有有效授权时无需重复申请。
+2. 用户选定兼容连接后，用 `provider bind <能力别名> <连接ID> --project <目录> --revision <revision> --request <requestId> --json` 打开项目授权页。切换连接前说明下游复核影响。`authorized` 只代表项目授权，重新读取进度和请求 ID，不能据此发送文稿。
+3. 仅在用户明确要求试音并已进入对应阶段后，用 `provider sample <能力别名> <音频产物ID> --from <已审文稿ID> --line <行号> --project <目录> --revision <revision> --request <requestId> --json`。行号从 1 起，空行计数。可加 `--start <起点>` 和 `--length <长度>`，按 Unicode 码点从 1 起算，默认取整行。选取非空单行，最多 300 个 UTF-16 代码单元。不要把原文放进命令参数。
+4. 两条命令都只打开本机确认页。保持进程，等 `ready` 后的末行结果。禁止使用 `--allow`、`--no-open`、浏览器自动化或 HTTP 代用户确认。浏览器不可用时保留当前进度，用户也可以主动进入本机项目的「配音服务」。
+5. 操作后重读 `status --verify`。收到 `sampled` 且有对应的 `pending` 时展示音频，等待审阅。收到 `cancelled` 或 `expired` 时停止本次操作。`check_required` 或回执丢失时先核对项目和服务记录。存在 `unresolved` 时等待人工核对，禁止自动重发。
+
 ## 本机依赖
 
 遇到 `dependencies.packages` 缺项时，后续阶段的需求可延后。按项目锁定的版本用 `prepare local:名称@版本 --json` 预览。已就绪时直接复用。核对包摘要，展示锁定的依赖列表、pnpm 路径、网络来源和本机写入目录。用户明确确认本次联网准备后，在原命令后追加 `--allow <planId>`。计划变化重新确认，操作完刷新项目状态。缺少入口时可让用户在本机项目中选择「查看依赖计划」。
