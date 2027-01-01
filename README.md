@@ -16,7 +16,7 @@
 
 试用时可在会话中指定主仓库的 `examples/video-production` 目录和新项目位置，要求先写稿、关闭配音。工作台展示文稿，等你确认再进入后续阶段。已有项目按名称继续，进度来自本机项目记录。云端订阅仍在规划中。
 
-本机 Web 用于服务连接、授权、付费确认和特殊交互。试用 [视频参数示例](https://github.com/runwove/runwove/tree/main/examples/video-settings) 时，工作台可按需打开参数表单或封面预览。页面提交或取消后，仍在原会话中继续。发布者只能声明平台提供的组件。
+本机 Web 用于服务连接、授权、付费确认和特殊交互。试用 [视频参数示例](https://github.com/runwove/runwove/tree/main/examples/video-settings) 时，工作台可按需打开参数表单或封面预览。页面提交或取消后，仍在原会话中继续。发布者只能声明平台提供的组件。新增 MiniMax 连接时，支持 `provider add minimax` 的 CLI 可直接打开平台内置的添加页，密钥只在本机填写。
 
 支持 MCP 的工作台可按 [本地接入指南](https://github.com/runwove/runwove/blob/main/packages/mcp/README.md) 配置 stdio 命令。用与本地 Web 相同的数据目录连接，默认可找回 Web 新建的项目。需要指定其他位置的已有项目时，启动服务时传入 `--project` 和绝对路径。
 
