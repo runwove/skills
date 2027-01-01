@@ -8,13 +8,24 @@
 
 目标交互示例：`$runwove 继续制作 Flash Share 视频，先给我听第一段配音。`
 
-日常操作优先使用 [Runwove Local](https://github.com/runwove/runwove) 的可信 CLI。无需常开网页或配置 MCP。将整个 `skills/runwove/` 目录交给工作台，保留 `references/`。根据本地安装方式，向工作台提供 CLI 脚本的绝对路径，由 Node.js 启动。
+## 首次接入
 
-- [本机预览包](https://github.com/runwove/runwove/blob/main/scripts/preview.md)解压后在该目录执行 `pnpm install --ignore-scripts`，使用 `node_modules/runwove/bin/runwove.mjs`。
-- 源码安装在主仓库执行 `pnpm install --frozen-lockfile` 和 `pnpm build`，使用 `packages/cli/bin/runwove.mjs`。
-- 用 `node <脚本绝对路径> --version` 核对版本。无参数进入本机设置。可选的 MCP 和 CLI 使用同一版本和同一数据目录。
+本机预览包已经带有固定版本的 Skill。解压到准备长期保留的目录后，在该目录运行以下命令。
 
-试用时可在会话中指定主仓库的 `examples/video-production` 目录和新项目位置，要求先写稿、关闭配音。工作台展示文稿，等你确认再进入后续阶段。已有项目按名称继续，进度来自本机项目记录。云端订阅仍在规划中。
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run setup:skill
+```
+
+第一步从 npm 安装 CLI 依赖，第二步离线校验技能并为当前用户安装到 `~/.agents/skills/runwove`。在 [Codex](https://developers.openai.com/codex/skills/) 或 [OpenCode](https://opencode.ai/docs/skills/) 里重新打开会话，启用 Runwove。可以先试试「使用 Runwove 内置视频示例，新建咖啡的一天项目，关闭配音，先写稿给我审阅」。安装工作流前先确认计划。已有项目可以按名称继续，无需常开网页、配置 MCP 或手动传递 CLI 路径。
+
+安装命令会在 Skill 内创建指向本机 CLI 的 `scripts/runwove.mjs`。请保留预览目录。再次运行会核对现有文件，遇到改动、其他版本或安装位置变化时停止。更新之前请把旧技能移到技能目录外备份。卸载入口技能只需移出该目录，本机项目仍保留。
+
+## 其他安装方式
+
+- 从 [Runwove 主仓库](https://github.com/runwove/runwove) 构建时，先执行 `pnpm install --frozen-lockfile` 和 `pnpm build`。使用 `pnpm dev setup` 下载并校验主仓库指定版本的三份 Markdown，或用 `pnpm dev setup --source ../skills/skills/runwove` 指定匹配的本地目录。CLI 与本仓库可以独立更新。
+- 手动安装时将整个 `skills/runwove/` 目录交给工作台，保留 `references/`。手动安装不生成启动脚本，需要提供可信 CLI 的位置或复用已配置的 MCP。预览包中的 CLI 位于 `node_modules/runwove/bin/runwove.mjs`，源码构建后位于 `packages/cli/bin/runwove.mjs`。
+- 其他工作流可指定本地目录或 ZIP。云端订阅仍在规划中。详见[预览版说明](https://github.com/runwove/runwove/blob/main/scripts/preview.md)。
 
 本机 Web 用于服务连接、授权、付费确认和特殊交互。试用 [视频参数示例](https://github.com/runwove/runwove/tree/main/examples/video-settings) 时，工作台可按需打开参数表单或封面预览。页面提交或取消后，仍在原会话中继续。发布者只能声明平台提供的组件。新增 MiniMax 连接时，支持 `provider add minimax` 的 CLI 可直接打开平台内置的添加页，密钥只在本机填写。工作台还可用 `provider bind` 和 `provider sample` 分别打开项目授权和单次试音确认页。用户在浏览器作出决定后，回到原会话审阅结果。
 
