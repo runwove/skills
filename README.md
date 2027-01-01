@@ -21,6 +21,10 @@ pnpm run setup:skill
 
 安装命令会在 Skill 内创建指向本机 CLI 的 `scripts/runwove.mjs`。请保留预览目录。再次运行会核对现有文件，遇到改动、其他版本或安装位置变化时停止。更新之前请把旧技能移到技能目录外备份。卸载入口技能只需移出该目录，本机项目仍保留。
 
+## 封装自己的工程
+
+在支持 `import` 的版本中，可以说「用 Runwove 把这个工程封装成工作流，先给我看草稿」。工作台会先展示候选环境、技能、配置与输出位置。确认后生成独立源目录，再和作者完善专业步骤、调试和打包。已有工作流 ZIP 仍用 `install` 导入本机库。
+
 ## 其他安装方式
 
 - 从 [Runwove 主仓库](https://github.com/runwove/runwove) 构建时，先执行 `pnpm install --frozen-lockfile` 和 `pnpm build`。使用 `pnpm dev setup` 下载并校验主仓库指定版本的三份 Markdown，或用 `pnpm dev setup --source ../skills/skills/runwove` 指定匹配的本地目录。CLI 与本仓库可以独立更新。
