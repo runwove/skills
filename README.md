@@ -41,6 +41,12 @@ pnpm run setup:skill
 
 要更新时，从新 CLI 位置执行 `runwove setup`。若提示可升级，确认后再运行 `runwove setup --upgrade`。预览目录使用 `pnpm exec runwove setup --upgrade`。旧技能和启动脚本会保留在提示的备份目录，切换后请新开会话。遇到自行修改、未知版本或 CLI 不支持此选项时，手动将旧技能移出技能目录备份后再安装。卸载入口技能只需移出该目录，本机项目仍保留。
 
+## WorkBuddy 入口
+
+先核对工作台已加载的同名技能。当前源码和新预览包提供单独安装选项。CLI 帮助列出 `--host workbuddy` 时，可执行 `runwove setup --host workbuddy`，安装到[用户技能目录](https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/FAQ)下的 `~/.workbuddy/skills/runwove`。用 `runwove setup --host workbuddy --check` 检查文件。需要切换版本时，确认后执行 `runwove setup --host workbuddy --upgrade`。在预览目录中请使用 `pnpm exec runwove` 代替全局命令。
+
+默认入口与 WorkBuddy 入口可共存，使用同一 Runwove 数据目录即可查找相同项目。新开会话确认技能是否可用。双入口启动脚本已在 Linux 测试，WorkBuddy 客户端的实际发现行为仍待验证。
+
 ## 在新会话继续项目
 
 只需说「用 Runwove 继续雨后花园，给我看待审提纲」。支持 `--new-project` 的 CLI 可按名称在本机项目库创建项目。使用同一数据目录的默认 MCP 也能按名称找到它。自己指定的外部目录仍可通过 CLI 继续，默认 MCP 无权访问。接力时核对项目和待审稿，无需转发聊天记录。
