@@ -18,6 +18,7 @@
 
 - 用 `workflow_search` 查找本机安装，支持标题查询时可按标题精确匹配。同名或多版本时展示名称、版本、作者声明和摘要让用户选择。有 `registry` 时同时展示安装来源与发布者，区分本地声明。标题和作者声明不能证明身份。遇到 `unreadable` 请先恢复原包。
 - 用 `workflow_get` 读取所选包。所有工具原样传入查找结果或安装回执中的 `ref`，保留来源后缀。已有项目优先使用 `workflowRef`。仅当旧版本未提供这些字段且候选唯一时用名称@版本。与所选摘要不同则暂停并重新核对。用 `workflow_prepare` 加 `ref`、普通 `inputs` 和 `config` 诊断缺项。凭据通过可信的本机入口配置，不放入工具参数。
+- 默认连接的 `workflow_get` 可能返回 `savedConfig`，它优先于作者默认值，仅影响同一来源、版本与摘要的新项目。不要把作者默认值作为覆盖传入。单项目连接沿用已记录的配置。保存或移除长期配置需用户明确要求并使用获准的[本机 CLI](local-cli.md#新项目默认配置)，不能通过项目记忆代替。
 - 若用户已指定本机安装源、返回 `canImport` 且存在 `workflow_install`，可无参数调用 `workflow_prepare` 预览。展示来源、版本、文件、权限变化和环境影响。用户确认后才用原 `planId` 调用 `workflow_install`。计划变化须重新核对。没有入口时引导用户在本机 Web 导入。
 - 用 `workflow_run` 提交 `ref`、`digest` 和普通参数。新项目只传 `title`，已有项目新运行只传 `projectId`。仅当 `allowCreate` 为真时新建项目。仅当用户选择无配音时设置示例的 `config.voiceMode` 为 `none`。
 
