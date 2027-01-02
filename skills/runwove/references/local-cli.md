@@ -54,7 +54,8 @@
 - 新项目用 `list --json` 查找本地包。支持标题查询时可用 `list <标题或名称> --json` 精确匹配。同名或多版本时列出名称、版本、作者声明和摘要让用户选择。标题和作者仅供辨认，不能证明身份。遇到 `unreadable` 请先恢复原包。有 `registry` 时同时展示安装来源 `origin` 与发布者 `author`，区分本地导入和同名的不同来源。
 - 列表或安装回执返回 `ref` 时，后续所有命令中的 `local:名称@版本` 均使用 `local:<ref>`，原样保留来源后缀。已有项目优先使用状态中的 `workflowRef`。仅当旧版没有这些字段且候选唯一时，用 `name` 与 `version` 构造短标识。遇到来源不明或冲突时停止核对，不删减标识重试。
 - 用 `install <目录或 ZIP> --json` 预览新包。展示本地来源、标题、版本、作者声明、大小、权限增减、工具和环境缺项。用户确认对应范围后追加 `--allow <planId>`。本地导入不会自动安装依赖或执行脚本，不代表允许使用账号。
-- 用户明确要试用 Runwove 内置视频示例时，用 `install builtin:video-production --json` 查看计划。核对 `video-production` 的版本与摘要，已安装相同版本且摘要一致就复用。需要安装时按上述步骤确认后附加 `--allow <planId>`。首轮使用已安装的 `local:video-production@版本`。不要把同名第三方包当作内置示例。
+- 用户要用内置示例创作时，先查 CLI 帮助。主题短文用 `install builtin:field-notes --json`，视频用 `install builtin:video-production --json`。入口缺失时告知版本限制，可改用用户指定的原包。不要自行创建模板、搜索云端或改用同名包。
+- 核对预览中的包名、版本、权限和摘要。已安装且一致时复用，否则按上述步骤确认后安装。保留完整 `ref` 和摘要。短文示例用 `--input topic=主题`，先交提纲等用户审阅，再写正文。用户退稿时记录具体反馈，换会话后先找回原稿与反馈。
 - 支持 `inspect` 时，用 `inspect local:名称@版本 --json` 校验选定包。比对 `workflow.digest` 与已选版本的摘要，按 `manifest.inputs`、`manifest.config`、权限和阶段了解要求。只传声明的普通字段，禁止传递密钥。用 `doctor <来源> --input topic=主题 --json` 预检样例，其他包改用实际字段。退出码 2 表示有当前阻塞项，1 表示操作失败。后续阶段的缺项可以延后。
 - 用户要新建项目、未指定目录且帮助包含 `--new-project` 时，优先用 `run local:<ref> --new-project <项目名> --digest <完整摘要> --json`，附加已核对的普通参数。项目名不含路径。项目保存在本机 Runwove 数据目录下的 `projects/`，使用同一数据目录的默认 MCP 可以访问。用回执的 `root` 告知用户保存位置，后续操作显式传入该路径。
 - 用户指定其他位置或旧版没有此选项时，在获准的新目录执行 `project create <项目目录>`，再用 `run local:名称@版本 --project <项目目录>` 和普通参数创建运行。支持 `--digest` 时附加已核对的完整摘要。默认 MCP 看不到项目库外的目录，使用有权访问原目录的工作台继续。
@@ -63,7 +64,7 @@
 ## 恢复项目原包
 
 1. 仅在 `status --verify` 提示缺包且可信 CLI 支持时，先运行 `restore --project <目录> --json`。默认离线，核对项目路径、项目 ID、运行 ID、修订、来源、作者、名称、版本和完整摘要。`ready` 时重读状态，安装冲突或校验失败时停止。
-2. 本机有匹配的卸载副本时直接得到 `preview`。若为 `missing`，普通导入可加 `--source <原目录或 ZIP>`。注册中心安装先征得联网同意，用 `whoami --json` 核对当前账号与原服务，再加 `--registry` 查询并临时下载已订阅的原版本。不要从项目或包内选择登录地址。无权下载或下架时停止，不自动订阅、升级或替换来源。
+2. 本机有匹配的卸载副本时直接得到 `preview`。若为 `missing`，普通导入可加 `--source <原目录或 ZIP>`。用户确认原来使用内置示例且 CLI 帮助列出 `builtin:field-notes` 时，可改用 `--source builtin:field-notes` 或 `--source builtin:video-production`。注册中心安装先征得联网同意，用 `whoami --json` 核对当前账号与原服务，再加 `--registry` 查询并临时下载已订阅的原版本。不要从项目或包内选择登录地址。无权下载或下架时停止，不自动订阅、升级或替换来源。
 3. 展示 `preview` 中的项目、来源、摘要、网络访问、权限变化和环境缺项。用户同意安装后才对原命令追加 `--allow <planId>`。计划失效时重新预览。收到 `restored` 后运行 `status --project <目录> --verify --json`，核对原运行、修订和待审产物。恢复包不会新建运行、恢复执行或代替审阅。
 
 ## 新项目默认配置
