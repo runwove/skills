@@ -17,6 +17,15 @@ npm install --global runwove
 runwove setup
 ```
 
+需要通过工作台提交工作流、查询审核反馈或订阅下载时，选择 `next` 预发布版。首发版 `0.0.1` 只支持本机流程。注册中心还需要单独的服务地址和内测访问权限。
+
+```sh
+npm install --global runwove@next
+runwove setup
+```
+
+如果此前已安装入口技能，请按下方升级说明操作。只想查看预发布版本号时，可以运行 `pnpm dlx runwove@next --version`。
+
 使用本机预览版时，解压到准备长期保留的目录后，在该目录运行以下命令。
 
 ```sh
