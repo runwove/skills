@@ -41,9 +41,12 @@
 | --- | --- |
 | `waiting_host` | 阅读 `task.instructions` 和 `expectedArtifacts`，按需用 `skill_get` 传 `projectId` 和 `name` 读取声明的技能。仅在宿主有权写入的项目目录下创作，保存后调用 `workflow_submit`，传 `id`、相对 `path` 和可选上游数组 `from` |
 | `waiting_user` 且有 `pending` | 展示本次内容，等待明确审阅。用 `workflow_review` 传 `id = pending.id`、`artifactRevision = pending.revision`。通过时 `decision = approve`。退回时 `decision = reject`，附 `feedback`。用户已在 Web 操作时刷新状态即可 |
+| `artifactIssues` 非空 | 先查看工作文件与快照的校验结果，可恢复时按下文操作。问题解决后重新读取状态 |
 | `modified` 非空 | 已登记文件与工作文件不同。核实修改内容，旧待审版本先退回，再重新提交，不沿用之前的批准 |
 | 缺少参数或工具 | 只询问当前阻塞项。普通字段用 `workflow_configure` 补充。缺少能力时说明实际限制 |
 | 当前阶段完成 | 按指引调用 `workflow_stage` 并传 `stage`。仅在任务完整交付后调用 `workflow_finish`。用户要求暂停或取消时分别用 `workflow_pause`、`workflow_cancel` |
+
+当 `artifactIssues` 中的 `repair` 为 `working`（从快照恢复工作文件）或 `snapshot`（从原文件补回快照），且工具可用时，用 `artifact_repair_plan` 传当前 `projectId`、`runId`、`id` 和 `artifactRevision`（问题条目的 `revision`）。展示项目路径、修订、恢复方向、大小和摘要。用户明确确认后用同一组参数加 `planId` 调用 `artifact_repair`。重读状态，不代为审批。计划变化时重新预览。不能恢复时请用户核对修改或检查备份，切勿删除已有文件。
 
 修改已确认的产物前用 `artifact_impact` 查询影响，说明哪些下游文件需要复核。用 `workflow_result` 查看产物和历史运行 ID。用 `artifact_get` 传 `projectId`、`runId`、`id`、`artifactRevision` 读取文本快照。返工时将 `artifact_get` 返回的 `artifact.feedback`（如有）与该修订一起展示。历史意见只对应当时退回的版本，不能作为新版的审批或付费授权。媒体在本机展示，核对路径和版本后提供给用户，不打包进工作流。
 

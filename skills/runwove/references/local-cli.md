@@ -104,6 +104,7 @@
 | --- | --- |
 | `waiting_host` | 读取 `task.instructions`，按需用 `skill <别名>` 取技能。按 `expectedArtifacts` 生成文件，调用 `submit <产物ID> <项目内相对路径>`，用可重复的 `--from <上游ID>` 指明已确认的依赖 |
 | `waiting_user` 且有 `pending` | 展示文件或预览，等用户针对该修订明确审阅。通过后调用 `approve`，返工调用 `reject <反馈>`。未获确认不自动批准 |
+| `artifactIssues` 非空 | 先区分工作文件和审阅快照。可补回时按下文恢复，禁止自动批准或重新生成 |
 | `modified` 非空 | 文件与原登记不一致，核实用户意图。待审版本先退回，再重新登记。旧审批不能沿用 |
 | `findings` 有 `blocking` | 只追问当前缺项，普通值用 `configure --input 名称=值` 或 `configure --config 名称=值` 补充。能力缺失时告知限制 |
 | 当前阶段任务已完成 | 根据工作流和用户意图调用 `stage <阶段ID>`。全部必需产物确认后用 `finish`。如果仅要求写稿，到相应阶段就停下 |
@@ -112,6 +113,8 @@
 
 ## 返工与对照
 
+- 支持 `artifact repair` 且 `status --verify` 的 `artifactIssues` 标为可恢复时，用 `artifact repair <产物ID> --at <产物修订号> --run <当前运行ID> --project <目录> --json` 预览。核对项目、运行、路径、修订、摘要和大小。`repair` 为 `working` 表示从快照恢复工作文件，`snapshot` 表示从未变更的工作文件补回快照。
+- 用户明确同意后，原命令追加 `--allow <planId>`。完成或响应丢失后重读 `status --verify`。计划变化时重新核对，待审稿仍需审阅。`repair` 为空时不要删除或覆盖文件，核实用户修改或检查备份。
 - 修改已确认的产物前，用 `artifact impact <产物ID>` 查看影响。结合 `via` 解释哪些下游需要复核，保留无关成果。预览不改变运行状态。
 - 用 `history` 取得运行 ID。`artifact list` 列出指定运行的修订，`artifact show <产物ID> --at <产物修订号>` 读取已校验的历史文本。两者默认当前运行，查看归档时追加 `--run <运行ID>`。不要用当前工作文件冒充旧版。
 - 返工时按产物 ID 和修订号核对退回的那一稿。若 `artifact show --json` 返回 `artifact.feedback`，把它和该稿一起展示。旧项目若缺少意见，向用户核实，不把其他版本的意见套到这一稿上。历史意见不代表用户已批准新版。
