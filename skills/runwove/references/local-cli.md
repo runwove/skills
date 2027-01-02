@@ -1,6 +1,6 @@
 # 本地 CLI 操作与回执
 
-官方 setup 安装的 Skill 在自身目录下提供 `scripts/runwove.mjs`。以实际加载的技能目录为基准，用 `node "<技能绝对目录>/scripts/runwove.mjs" --help` 核对命令。若该入口失效，说明需要从可信安装目录重新运行 setup，不去项目里找替代脚本。手动安装时使用用户指定的可信 CLI 或已有 MCP。下文省略可执行文件。路径和正文按独立参数传递，不拼接可执行的 shell 文本。对项目操作显式传 `--project <项目目录> --json`，避免在 CLI 源码目录误建项目。
+官方 setup 安装的 Skill 在自身目录下提供 `scripts/runwove.mjs`。以实际加载的技能目录为基准，用 `node "<技能绝对目录>/scripts/runwove.mjs" --help` 核对命令。若该入口失效，说明需要从可信安装目录重新运行 setup，不去项目里找替代脚本。手动安装时使用用户指定的可信 CLI 或已有 MCP。下文省略可执行文件。路径和正文按独立参数传递，不拼接可执行的 shell 文本。对已有项目操作显式传 `--project <项目目录> --json`，避免在 CLI 源码目录误建项目。
 
 ## 新建模板
 
@@ -55,7 +55,9 @@
 - 用 `install <目录或 ZIP> --json` 预览新包。展示本地来源、标题、版本、作者声明、大小、权限增减、工具和环境缺项。用户确认对应范围后追加 `--allow <planId>`。本地导入不会自动安装依赖或执行脚本，不代表允许使用账号。
 - 用户明确要试用 Runwove 内置视频示例时，用 `install builtin:video-production --json` 查看计划。核对 `video-production` 的版本与摘要，已安装相同版本且摘要一致就复用。需要安装时按上述步骤确认后附加 `--allow <planId>`。首轮使用已安装的 `local:video-production@版本`。不要把同名第三方包当作内置示例。
 - 支持 `inspect` 时，用 `inspect local:名称@版本 --json` 校验选定包。比对 `workflow.digest` 与已选版本的摘要，按 `manifest.inputs`、`manifest.config`、权限和阶段了解要求。只传声明的普通字段，禁止传递密钥。用 `doctor <来源> --input topic=主题 --json` 预检样例，其他包改用实际字段。退出码 2 表示有当前阻塞项，1 表示操作失败。后续阶段的缺项可以延后。
-- 用 `project create <项目目录>` 建立新项目，再用 `run local:名称@版本` 和普通参数创建运行。支持 `--digest` 时附加已核对的完整摘要。摘要变化时暂停并重新核对，不能移除参数重试。仅当用户要求关闭示例配音时追加 `--config voiceMode=none`。不重复执行 `run` 恢复项目。
+- 用户要新建项目、未指定目录且帮助包含 `--new-project` 时，优先用 `run local:<ref> --new-project <项目名> --digest <完整摘要> --json`，附加已核对的普通参数。项目名不含路径。项目保存在本机 Runwove 数据目录下的 `projects/`，使用同一数据目录的默认 MCP 可以访问。用回执的 `root` 告知用户保存位置，后续操作显式传入该路径。
+- 用户指定其他位置或旧版没有此选项时，在获准的新目录执行 `project create <项目目录>`，再用 `run local:名称@版本 --project <项目目录>` 和普通参数创建运行。支持 `--digest` 时附加已核对的完整摘要。默认 MCP 看不到项目库外的目录，使用有权访问原目录的工作台继续。
+- 仅当用户要求关闭示例配音时追加 `--config voiceMode=none`。摘要变化时暂停并重新核对，不能移除参数重试。重名、启动回执丢失或连接中断时先用项目名查找并核对状态，不自动改名、换目录或重复执行 `run`。
 
 ## 恢复项目原包
 
