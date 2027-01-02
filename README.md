@@ -26,7 +26,9 @@ pnpm run setup:skill
 
 第一步从 npm 安装 CLI 依赖，第二步离线校验技能并为当前用户安装到 `~/.agents/skills/runwove`。在 [Codex](https://developers.openai.com/codex/skills/) 或 [OpenCode](https://opencode.ai/docs/skills/) 里重新打开会话，启用 Runwove。可以先试试「使用 Runwove 内置视频示例，新建咖啡的一天项目，关闭配音，先写稿给我审阅」。安装工作流前先确认计划。已有项目可以按名称继续，无需常开网页、配置 MCP 或手动传递 CLI 路径。
 
-安装命令会在 Skill 内创建指向本机 CLI 的 `scripts/runwove.mjs`。请保留 CLI 安装目录。再次运行会核对现有文件，遇到改动、其他版本或安装位置变化时停止。更新之前请把旧技能移到技能目录外备份。卸载入口技能只需移出该目录，本机项目仍保留。
+安装命令会在 Skill 内创建指向本机 CLI 的 `scripts/runwove.mjs`。请保留 CLI 安装目录。再次运行会核对现有文件，遇到改动、其他版本或安装位置变化时停止。
+
+要更新时，从新 CLI 位置执行 `runwove setup`。若提示可升级，确认后再运行 `runwove setup --upgrade`。预览目录使用 `pnpm exec runwove setup --upgrade`。旧技能和启动脚本会保留在提示的备份目录，切换后请新开会话。遇到自行修改、未知版本或 CLI 不支持此选项时，手动将旧技能移出技能目录备份后再安装。卸载入口技能只需移出该目录，本机项目仍保留。
 
 ## 封装自己的工程
 
