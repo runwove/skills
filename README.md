@@ -10,7 +10,14 @@
 
 ## 首次接入
 
-CLI 包自带一份经校验的入口 Skill，来源是本仓库的固定提交。使用本机预览版时，解压到准备长期保留的目录后，在该目录运行以下命令。
+CLI 包自带一份经校验的入口 Skill，来源是本仓库的固定提交。使用 [npm 版](https://www.npmjs.com/package/runwove) 时先将 CLI 安装到稳定位置，再离线安装随包提供的技能。
+
+```sh
+npm install --global runwove
+runwove setup
+```
+
+使用本机预览版时，解压到准备长期保留的目录后，在该目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -19,7 +26,7 @@ pnpm run setup:skill
 
 第一步从 npm 安装 CLI 依赖，第二步离线校验技能并为当前用户安装到 `~/.agents/skills/runwove`。在 [Codex](https://developers.openai.com/codex/skills/) 或 [OpenCode](https://opencode.ai/docs/skills/) 里重新打开会话，启用 Runwove。可以先试试「使用 Runwove 内置视频示例，新建咖啡的一天项目，关闭配音，先写稿给我审阅」。安装工作流前先确认计划。已有项目可以按名称继续，无需常开网页、配置 MCP 或手动传递 CLI 路径。
 
-安装命令会在 Skill 内创建指向本机 CLI 的 `scripts/runwove.mjs`。请保留预览目录。再次运行会核对现有文件，遇到改动、其他版本或安装位置变化时停止。更新之前请把旧技能移到技能目录外备份。卸载入口技能只需移出该目录，本机项目仍保留。
+安装命令会在 Skill 内创建指向本机 CLI 的 `scripts/runwove.mjs`。请保留 CLI 安装目录。再次运行会核对现有文件，遇到改动、其他版本或安装位置变化时停止。更新之前请把旧技能移到技能目录外备份。卸载入口技能只需移出该目录，本机项目仍保留。
 
 ## 封装自己的工程
 

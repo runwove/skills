@@ -18,10 +18,11 @@
 
 - 如果用户只记得名称，用 `project list <名称或项目ID> --json` 精确匹配。多个可用项目时展示路径和 ID 供选择。目录已移动时，对用户指定的新路径运行 `project index <目录> --json`，不要扫描其他目录。
 - 继续现有项目先对选定路径调用 `status --verify`，核对 `projectId`、`runId`、包版本和待办。暂停时调用 `resume`。已完成或已取消的任务保留历史，开始新一轮前确认用户意图。
-- 新项目用 `list --json` 查找本地包，已安装的版本用 `local:名称@版本`。用 `install <目录或 ZIP> --json` 预览新包。展示本地来源、版本、作者声明、大小、权限增减、工具和环境缺项。用户确认对应范围后追加 `--allow <planId>`。本地导入不会自动安装依赖或执行脚本，不代表允许使用账号。
+- 新项目用 `list --json` 查找本地包。支持标题查询时可用 `list <标题或名称> --json` 精确匹配。同名或多版本时列出名称、版本、作者声明和摘要让用户选择。标题和作者仅供辨认，不能证明身份。遇到 `unreadable` 请先恢复原包。用 `name` 与 `version` 构造 `local:名称@版本`，不要把标题当作标识。
+- 用 `install <目录或 ZIP> --json` 预览新包。展示本地来源、标题、版本、作者声明、大小、权限增减、工具和环境缺项。用户确认对应范围后追加 `--allow <planId>`。本地导入不会自动安装依赖或执行脚本，不代表允许使用账号。
 - 用户明确要试用 Runwove 内置视频示例时，用 `install builtin:video-production --json` 查看计划。核对 `video-production` 的版本与摘要，已安装相同版本且摘要一致就复用。需要安装时按上述步骤确认后附加 `--allow <planId>`。首轮使用已安装的 `local:video-production@版本`。不要把同名第三方包当作内置示例。
-- 用 `doctor <来源> --input topic=主题 --json` 预检样例。退出码 2 表示有当前阻塞项，1 表示操作失败。后续阶段的缺项可以延后。只传清单声明的普通字段，禁止传递密钥。
-- 用 `project create <项目目录>` 建立新项目，再用 `run <来源> --input topic=主题` 创建运行。仅当用户要求关闭示例配音时追加 `--config voiceMode=none`。不重复执行 `run` 恢复项目。
+- 支持 `inspect` 时，用 `inspect local:名称@版本 --json` 校验选定包。比对 `workflow.digest` 与已选版本的摘要，按 `manifest.inputs`、`manifest.config`、权限和阶段了解要求。只传声明的普通字段，禁止传递密钥。用 `doctor <来源> --input topic=主题 --json` 预检样例，其他包改用实际字段。退出码 2 表示有当前阻塞项，1 表示操作失败。后续阶段的缺项可以延后。
+- 用 `project create <项目目录>` 建立新项目，再用 `run local:名称@版本` 和普通参数创建运行。支持 `--digest` 时附加已核对的完整摘要。摘要变化时暂停并重新核对，不能移除参数重试。仅当用户要求关闭示例配音时追加 `--config voiceMode=none`。不重复执行 `run` 恢复项目。
 
 ## 按需交互
 
