@@ -17,7 +17,7 @@ npm install --global runwove
 runwove setup
 ```
 
-需要通过工作台提交工作流、查询审核反馈或订阅下载时，选择 `next` 预发布版。首发版 `0.0.1` 只支持本机流程。Runwove Cloud 目前采用邀请制，审核者只在网站操作。
+需要 WorkBuddy 专用入口、入口检查、工作流提交、审核反馈查询或订阅下载时，选择 `next` 预发布版。首发版 `0.0.1` 只支持本机流程。Runwove Cloud 目前采用邀请制，审核者只在网站操作。
 
 ```sh
 npm install --global runwove@next
@@ -43,7 +43,7 @@ pnpm run setup:skill
 
 ## WorkBuddy 入口
 
-先核对工作台已加载的同名技能。当前源码和新预览包提供单独安装选项。CLI 帮助列出 `--host workbuddy` 时，可执行 `runwove setup --host workbuddy`，安装到[用户技能目录](https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/FAQ)下的 `~/.workbuddy/skills/runwove`。用 `runwove setup --host workbuddy --check` 检查文件。需要切换版本时，确认后执行 `runwove setup --host workbuddy --upgrade`。在预览目录中请使用 `pnpm exec runwove` 代替全局命令。
+先核对工作台已加载的同名技能。从 `0.1.0-beta.3` 起，若工作台还未识别 Runwove，可执行 `runwove setup --host workbuddy`，安装到[用户技能目录](https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/FAQ)下的 `~/.workbuddy/skills/runwove`。用 `runwove setup --host workbuddy --check` 检查文件。需要切换版本时，确认后执行 `runwove setup --host workbuddy --upgrade`。在预览目录中请使用 `pnpm exec runwove` 代替全局命令。
 
 默认入口与 WorkBuddy 入口可共存，使用同一 Runwove 数据目录即可查找相同项目。新开会话确认技能是否可用。双入口启动脚本已在 Linux 测试，WorkBuddy 客户端的实际发现行为仍待验证。
 
