@@ -17,7 +17,7 @@ npm install --global runwove
 runwove setup
 ```
 
-需要通过工作台提交工作流、查询审核反馈或订阅下载时，选择 `next` 预发布版。首发版 `0.0.1` 只支持本机流程。注册中心还需要单独的服务地址和内测访问权限。
+需要通过工作台提交工作流、查询审核反馈或订阅下载时，选择 `next` 预发布版。首发版 `0.0.1` 只支持本机流程。Runwove Cloud 目前采用邀请制，审核者只在网站操作。
 
 ```sh
 npm install --global runwove@next
@@ -25,6 +25,8 @@ runwove setup
 ```
 
 如果此前已安装入口技能，请按下方升级说明操作。只想查看预发布版本号时，可以运行 `pnpm dlx runwove@next --version`。
+
+受邀的作者和读者在浏览器核对个人邀请、创建通行密钥并保存恢复码。在网站「工作台」核对注册中心地址，再在新会话启用 Runwove，要求它登录这个 HTTPS 来源。只提供站点地址，邀请链接和恢复码请自行保管。核对浏览器显示的账号、站点和八位码后，批准自己发起的登录，回到原会话确认身份。详见[内测接入说明](https://github.com/runwove/runwove#注册中心联调)。
 
 使用本机预览版时，解压到准备长期保留的目录后，在该目录运行以下命令。
 
@@ -53,7 +55,7 @@ pnpm run setup:skill
 
 - 从 [Runwove 主仓库](https://github.com/runwove/runwove) 构建时，先执行 `pnpm install --frozen-lockfile` 和 `pnpm build`。使用 `pnpm dev setup` 离线校验并安装 CLI 包内的三份 Markdown，或用 `pnpm dev setup --source ../skills/skills/runwove` 指定匹配的本地目录。CLI 与本仓库可以独立更新。主仓库用 `pnpm skill:sync <完整提交SHA> [技能仓库路径]` 同步审核过的版本。安装时不访问 GitHub。
 - 手动安装时将整个 `skills/runwove/` 目录交给工作台，保留 `references/`。手动安装不生成启动脚本，需要提供可信 CLI 的位置或复用已配置的 MCP。预览包中的 CLI 位于 `node_modules/runwove/bin/runwove.mjs`，源码构建后位于 `packages/cli/bin/runwove.mjs`。
-- 其他工作流可指定本地目录或 ZIP。注册中心仍在本地联调。已配置内测会话且 CLI 支持 `subscriptions` 时，可通过工作台查找已订阅的固定版本。详见[预览版说明](https://github.com/runwove/runwove/blob/main/scripts/preview.md)。
+- 其他工作流可指定本地目录或 ZIP。已配置内测会话且 CLI 支持 `subscriptions` 时，可通过工作台查找已订阅的固定版本。详见[预览版说明](https://github.com/runwove/runwove/blob/main/scripts/preview.md)。
 
 本机 Web 用于服务连接、授权、付费确认和特殊交互。试用 [视频参数示例](https://github.com/runwove/runwove/tree/main/examples/video-settings) 时，工作台可按需打开参数表单或封面预览。页面提交或取消后，仍在原会话中继续。发布者只能声明平台提供的组件。新增 MiniMax 连接时，支持 `provider add minimax` 的 CLI 可直接打开平台内置的添加页，密钥只在本机填写。工作台还可用 `provider bind` 和 `provider sample` 分别打开项目授权和单次试音确认页。用户在浏览器作出决定后，回到原会话审阅结果。
 
