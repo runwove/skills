@@ -34,6 +34,8 @@ pnpm run setup:skill
 
 在支持 `import` 的版本中，可以说「用 Runwove 把这个工程封装成工作流，先给我看草稿」。工作台会先展示候选环境、技能、配置与输出位置。确认后生成独立源目录，再和作者完善专业步骤并试跑。支持 `pack --check` 的版本可直接在会话中检查包内文件，修正问题后按核对过的摘要生成本机 ZIP。已有工作流 ZIP 仍用 `install` 导入本机库。
 
+使用支持注册中心的预览版时，作者也可以说「帮我看一下上次提交的短文工作流过审了吗」。工作台通过 `submissions` 和 `submission` 只读查询自己的提交，在会话中说明状态和反馈。修改后以新版本重新确认提交。
+
 ## 其他安装方式
 
 - 从 [Runwove 主仓库](https://github.com/runwove/runwove) 构建时，先执行 `pnpm install --frozen-lockfile` 和 `pnpm build`。使用 `pnpm dev setup` 离线校验并安装 CLI 包内的三份 Markdown，或用 `pnpm dev setup --source ../skills/skills/runwove` 指定匹配的本地目录。CLI 与本仓库可以独立更新。主仓库用 `pnpm skill:sync <完整提交SHA> [技能仓库路径]` 同步审核过的版本。安装时不访问 GitHub。
