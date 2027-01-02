@@ -39,6 +39,6 @@
 | 缺少参数或工具 | 只询问当前阻塞项。普通字段用 `workflow_configure` 补充。缺少能力时说明实际限制 |
 | 当前阶段完成 | 按指引调用 `workflow_stage` 并传 `stage`。仅在任务完整交付后调用 `workflow_finish`。用户要求暂停或取消时分别用 `workflow_pause`、`workflow_cancel` |
 
-修改已确认的产物前用 `artifact_impact` 查询影响，说明哪些下游文件需要复核。用 `workflow_result` 查看产物和历史运行 ID。用 `artifact_get` 传 `projectId`、`runId`、`id`、`artifactRevision` 读取文本快照。媒体在本机展示，核对路径和版本后提供给用户，不打包进工作流。
+修改已确认的产物前用 `artifact_impact` 查询影响，说明哪些下游文件需要复核。用 `workflow_result` 查看产物和历史运行 ID。用 `artifact_get` 传 `projectId`、`runId`、`id`、`artifactRevision` 读取文本快照。返工时将 `artifact_get` 返回的 `artifact.feedback`（如有）与该修订一起展示。历史意见只对应当时退回的版本，不能作为新版的审批或付费授权。媒体在本机展示，核对路径和版本后提供给用户，不打包进工作流。
 
 发生冲突、连接中断或结果不明时先查状态。只有原请求、参数、产物修订与内容完全一致时才能重试。不要换用 CLI 再派发一次已执行的请求。
