@@ -126,4 +126,8 @@
 
 ## 用户偏好
 
-按需用 `memory list` 读取项目经验。获得跨范围读取授权后才用 `memory resolve`，可显式指定 `--group 名称`。明确的长期偏好用 `memory set 名称 内容 --scope 范围`，范围为 `project`、`group`、`workflow` 或 `user`。项目组操作须带 `--group`。这些命令单独管理记忆，不使用运行的修订号或请求 ID。
+默认只用项目偏好。支持 `memory get` 时按名称读取单条，按需才用 `memory list`。获得跨范围读取授权后才用 `memory resolve`，可指定 `--group 名称`。单次修改意见保留在本次审阅中，只有用户明确要求长期沿用或删除时才改记忆。
+
+1. 核对项目和范围。用 `--scope project`、`group`、`workflow` 或 `user`，项目组另带 `--group 名称`。每步都用同一项目、范围和名称。
+2. 支持时先用 `memory get 名称 --json`，不存在时 `value` 为 `null`。用本次 `etag` 调用 `memory set 名称 内容 --if-match <etag>` 或 `memory remove 名称 --if-match <etag>`。遇到冲突，重读后与用户核对，不去掉校验重试。
+3. 旧版若只有 `memory list`，先核对原值，避免与其他会话同时编辑。记忆独立于运行修订和请求 ID。
